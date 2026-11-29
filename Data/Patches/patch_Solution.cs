@@ -172,7 +172,7 @@ public class patch_Solution : ISerializableComponentHolder<patch_Solution, ISolu
         (id, nameOnDisc, creationTime, name, scores, parts, components) => {
             if (!Puzzles.GetById(id).GetOrDefault(out Puzzle puzzle))
                 throw new Exception($"Failed loading puzzle '{name}' puzzle with id '{id}' not found.");
-            Solution solution = new(puzzle, name, SolutionNameOnDisk.Parse(nameOnDisc), DateTime.Parse(creationTime, CultureInfo.InvariantCulture)) {
+            Solution solution = new(puzzle, name, SolutionNameOverride ?? SolutionNameOnDisk.Parse(nameOnDisc), DateTime.Parse(creationTime, CultureInfo.InvariantCulture)) {
                 scores = scores,
                 parts = [.. parts.Where(part => puzzle.HasPermissionForPart(part.GetType()))]
             };
@@ -266,9 +266,13 @@ public class patch_Solution : ISerializableComponentHolder<patch_Solution, ISolu
         throw new Exception("Invalid extra file extension for solution file, failed to load. " + Path.GetExtension(path));
     }
 
-    private Solution Clone() {
+    private static SolutionNameOnDisk? SolutionNameOverride = null;
+    private Solution Clone(SolutionNameOnDisk nameForNewSolution) {
         var json = SOLUTION.Encode(JsonCodecMap.Instance, (Solution)(object)this);
-        return SOLUTION.Decode(JsonCodecMap.Instance, json);
+        SolutionNameOverride = nameForNewSolution;
+        var solution = SOLUTION.Decode(JsonCodecMap.Instance, json);
+        SolutionNameOverride = null;
+        return solution;
     }
     [MonoModILInject("MakeCopyOfSolution")]
     static void PatchMakeCopyDataEdit(MethodDefinition method, CustomAttribute attribute) {
@@ -280,6 +284,7 @@ public class patch_Solution : ISerializableComponentHolder<patch_Solution, ISolu
         cursor.RemoveRange(index - cursor.Index);
 
         MethodDefinition clone = method.DeclaringType.Methods.First(m => m.Name == "Clone");
+        cursor.EmitLdloc0();
         cursor.EmitCall(clone);
     }
 
