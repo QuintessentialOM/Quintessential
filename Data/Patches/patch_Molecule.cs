@@ -624,7 +624,7 @@ public class patch_Molecule : ISerializableComponentHolder<patch_Molecule, IMole
     );
     private static readonly Codec<List<Bond>> bondsCodec = ListCodec<Bond>.Create(Codecs.BOND);
     internal static readonly Codec<patch_Molecule> MOLECULE = Codec<patch_Molecule>.Create(
-        Codecs.M_LOCSTRING.Seal("Name", (patch_Molecule molec) => ((Molecule)(object)molec).GetMonomer().displayName.GetOrDefault(LocString.emptyString)).WithDefault(LocString.emptyString),
+        Codecs.M_LOCSTRING.Seal("Name", (patch_Molecule molec) => ((Molecule)(object)molec).displayName.GetOrDefault(LocString.emptyString)).WithDefault(LocString.emptyString),
         atomsCodec.Seal("Atoms", (patch_Molecule molec) => molec.GetMonomer().atoms).WithDefault([]),
         bondsCodec.Seal("Bonds", (patch_Molecule molec) => molec.GetMonomer().bonds).WithDefault([]),
         componentsCodec.Seal("Components", (patch_Molecule molec) => molec.GetMonomer().Components.Where(pair => RegisteredComponents[pair.Key] != null).ToDictionary()).WithDefault([]),
