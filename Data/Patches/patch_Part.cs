@@ -30,6 +30,7 @@ public class patch_Part : ISerializableComponentHolder<patch_Part, IPartComponen
         if (Components.ContainsKey(id)) return;
         var component = ctor();
         if (id != component.Id) throw new Exception($"Id of created component '{component.Id}' not matching provided '{id}'.");
+        component.OnBind(this);
         Components.Add(id, component);
     }
     public bool TryGetComponent(Identifier toGet, out IPartComponent extension) {

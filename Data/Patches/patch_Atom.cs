@@ -31,6 +31,7 @@ public class patch_Atom : ISerializableComponentHolder<patch_Atom, IAtomComponen
         if (Components.ContainsKey(id)) return;
         var component = ctor();
         if (id != component.Id) throw new Exception($"Id of created component '{component.Id}' not matching provided '{id}'.");
+        component.OnBind(this, Molecule);
         Components.Add(id, component);
     }
     public bool TryGetComponent(Identifier toGet, out IAtomComponent extension) {
