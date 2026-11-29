@@ -3,6 +3,7 @@ using Quintessential.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using static Quintessential.Internal.LegacyPuzzleModel;
 
 namespace Quintessential.Internal;
 internal class CampaignSerializer {
@@ -114,7 +115,11 @@ internal class CampaignSerializer {
                 item.vignette.GetValue().Document = document;
                 document?.campaignItem = item;
             }
-            ((patch_CampaignItem)(object)item).Components = components;
+            foreach (var component in components) {
+                if (((patch_CampaignChapter)(object)item).HasComponent(component.Key))
+                    ((patch_CampaignChapter)(object)item).RemoveComponent(component.Key);
+                ((patch_CampaignItem)(object)item).AddComponent(component.Value);
+            }
             return item;
         }
     );
@@ -149,7 +154,11 @@ internal class CampaignSerializer {
                 requirement = unlockReq,
                 campaignItems = items
             };
-            ((patch_CampaignChapter)(object)c).Components = components;
+            foreach (var component in components) {
+                if (((patch_CampaignChapter)(object)c).HasComponent(component.Key))
+                    ((patch_CampaignChapter)(object)c).RemoveComponent(component.Key);
+                ((patch_CampaignChapter)(object)c).AddComponent(component.Value);
+            }
             return c;
         }
     );
@@ -184,7 +193,11 @@ internal class CampaignSerializer {
                 solitaireIcon = solitaireIcon == "" ? Campaigns.opusMagnum.solitaireIcon : patch_DataLoader.GetIcon(solitaireIcon),
                 solitaireIconSmall = solitaireIconSmall == "" ? Campaigns.opusMagnum.solitaireIconSmall : patch_DataLoader.GetIcon(solitaireIconSmall)
             };
-            ((patch_Campaign)(object)c).Components = components;
+            foreach (var component in components) {
+                if (((patch_Campaign)(object)c).HasComponent(component.Key))
+                    ((patch_Campaign)(object)c).RemoveComponent(component.Key);
+                ((patch_Campaign)(object)c).AddComponent(component.Value);
+            }
             for (int i = 0; i < c.chapters.Length; i++) {
                 var chapter = c.chapters[i];
                 chapter.chapterNumber = i;
@@ -228,7 +241,11 @@ internal class CampaignSerializer {
                 flavorText = flavorText,
                 puzzles = [.. puzzles]
             };
-            ((patch_JournalVolume)(object)j).Components = components;
+            foreach (var component in components) {
+                if (((patch_JournalVolume)(object)j).HasComponent(component.Key))
+                    ((patch_JournalVolume)(object)j).RemoveComponent(component.Key);
+                ((patch_JournalVolume)(object)j).AddComponent(component.Value);
+            }
             return j;
         }
     );
@@ -249,7 +266,11 @@ internal class CampaignSerializer {
                 puzzleBackgroundSmall = backgroundSmall == "" ? null : patch_DataLoader.GetOther(backgroundSmall),
                 puzzleBackgroundLarge = background == "" ? null : patch_DataLoader.GetOther(background)
             };
-            ((patch_Journal)(object)j).Components = components;
+            foreach (var component in components) {
+                if (((patch_Journal)(object)j).HasComponent(component.Key))
+                    ((patch_Journal)(object)j).RemoveComponent(component.Key);
+                ((patch_Journal)(object)j).AddComponent(component.Value);
+            }
             return j;
         }
     );

@@ -27,6 +27,7 @@ public class patch_Bond : ISerializableComponentHolder<patch_Bond, IBondComponen
         if (Components.ContainsKey(id)) return;
         var component = ctor();
         if (id != component.Id) throw new Exception($"Id of created component '{component.Id}' not matching provided '{id}'.");
+        component.OnBind(this, Molecule);
         Components.Add(id, component);
     }
     public bool TryGetComponent(Identifier toGet, out IBondComponent extension) {

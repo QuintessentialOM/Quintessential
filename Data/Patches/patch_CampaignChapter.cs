@@ -25,6 +25,7 @@ public class patch_CampaignChapter : ISerializableComponentHolder<patch_Campaign
         if (Components.ContainsKey(id)) return;
         var component = ctor();
         if (id != component.Id) throw new Exception($"Id of created component '{component.Id}' not matching provided '{id}'.");
+        component.OnBind(this);
         Components.Add(id, component);
     }
     public bool TryGetComponent(Identifier toGet, out IChapterComponent extension) {
