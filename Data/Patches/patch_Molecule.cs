@@ -32,6 +32,7 @@ public class patch_Molecule : ISerializableComponentHolder<patch_Molecule, IMole
         if (Components.ContainsKey(id)) return;
         var component = ctor();
         if (id != component.Id) throw new Exception($"Id of created component '{component.Id}' not matching provided '{id}'.");
+        component.OnBind(this);
         Components.Add(id, component);
     }
     public bool TryGetComponent(Identifier toGet, out IMoleculeComponent extension) {

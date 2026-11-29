@@ -27,6 +27,7 @@ public class patch_PartSimState : IComponentHolder<patch_PartSimState, ISimState
         if (Components.ContainsKey(id)) return;
         var component = ctor();
         if (id != component.Id) throw new Exception($"Id of created component '{component.Id}' not matching provided '{id}'.");
+        component.OnBind(this, Part, Sim);
         Components.Add(id, component);
     }
     public bool TryGetComponent(Identifier toGet, out ISimStateComponent extension) {
