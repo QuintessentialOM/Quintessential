@@ -164,7 +164,7 @@ class patch_MoleculeEditorScreen
                     bool hovering = Bounds2.WithSize(pos - new Vector2(30, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                     if (hovering)
                     {
-                        TextureRenderer.RenderText(atoms[index].defaultName, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                        TextureRenderer.RenderText(atoms[index].defaultName, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                     }
                 }
                 pos.X += spacing.X;
@@ -187,7 +187,7 @@ class patch_MoleculeEditorScreen
             if (showExtra) {
                 bool hovering = Bounds2.WithSize(corner - new Vector2(30, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                 if (hovering) {
-                    TextureRenderer.RenderText(BondTypes.standard.Id, corner + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                    TextureRenderer.RenderText(BondTypes.standard.Id, corner + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                 }
             }
             BondTypeSelector(corner + new Vector2(spacing.X, 0), summedTriplexPlaceHolder);
@@ -195,7 +195,7 @@ class patch_MoleculeEditorScreen
             if (showExtra) {
                 bool hovering = Bounds2.WithSize(corner - new Vector2(30 - spacing.X * 2, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                 if (hovering) {
-                    TextureRenderer.RenderText(AtomTypes.repeat.defaultName, corner + new Vector2(spacing.X * 2, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                    TextureRenderer.RenderText(AtomTypes.repeat.defaultName, corner + new Vector2(spacing.X * 2, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                 }
             }
             return;
@@ -219,7 +219,7 @@ class patch_MoleculeEditorScreen
             if (showExtra) {
                 bool hovering = Bounds2.WithSize(pos - new Vector2(30, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                 if (hovering) {
-                    TextureRenderer.RenderText(bonds[index].Id, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                    TextureRenderer.RenderText(bonds[index].Id, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                 }
             }
             pos.X += spacing.X;
