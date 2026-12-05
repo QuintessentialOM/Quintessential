@@ -272,6 +272,10 @@ public class patch_Solution : ISerializableComponentHolder<patch_Solution, ISolu
         SolutionNameOverride = nameForNewSolution;
         var solution = SOLUTION.Decode(JsonCodecMap.Instance, json);
         SolutionNameOverride = null;
+
+        if (InputManager.IsModifierKeyHeld(ModifierKeyType.Ctrl)) {
+            PlatformBridge.fileWriter.WriteAsciiStringToFile(GetFilePath() + ".export.jsonc", json.ToString());
+        }
         return solution;
     }
     [MonoModILInject("MakeCopyOfSolution")]
