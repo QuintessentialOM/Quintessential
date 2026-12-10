@@ -114,8 +114,8 @@ public class patch_Puzzle : ISerializableComponentHolder<patch_Puzzle, IPuzzleCo
         }
     );
 
-    private static readonly Codec<NoteStickMode> noteStickModeCodec = EnumCodec<NoteStickMode>.Create();
-    private static readonly Codec<NoteVisibilityMode> noteVisibilityModeCodec = EnumCodec<NoteVisibilityMode>.Create();
+    private static readonly Codec<NoteStickMode> noteStickModeCodec = EnumCodec<NoteStickMode>.Create(true, true);
+    private static readonly Codec<NoteVisibilityMode> noteVisibilityModeCodec = EnumCodec<NoteVisibilityMode>.Create(true, true);
     private static readonly Codec<List<LocString>> locStringsCodec = ListCodec<LocString>.Create(Codecs.LOCSTRING);
     private static readonly Codec<StickyNote> stickyNoteCodec = Codec<StickyNote>.Create(
     noteStickModeCodec.Seal("RenderMode", (StickyNote note) => note.renderMode).WithDefault(NoteStickMode.BoardPanel),
