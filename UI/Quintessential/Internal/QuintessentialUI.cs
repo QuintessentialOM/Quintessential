@@ -23,6 +23,9 @@ internal class QuintessentialUI : QuintessentialMod {
     public override void LoadCompatContent() { }
     public override void FinaliseContent() { }
 
-    public override void PostLoad() { }
+    public override void PostLoad() {
+        // every atom and bond should've been loaded and registered, so we're safe to count our chickens
+        patch_MoleculeEditorScreen.SetPageCounts();
+    }
     public override void Unload() { }
 }
