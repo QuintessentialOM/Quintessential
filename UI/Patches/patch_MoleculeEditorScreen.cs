@@ -1,7 +1,5 @@
-﻿
-#pragma warning disable CS0626 // Method, operator, or accessor is marked external and has no attributes on it
-#pragma warning disable IDE1006
-
+﻿#pragma warning disable CS0626 // Method, operator, or accessor is marked external and has no attributes on it
+#pragma warning disable IDE0044 // Add readonly modifier
 
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -42,6 +40,14 @@ class patch_MoleculeEditorScreen
     private BondType selectedBondType;
     private HexIndex? selectedBondIndex;
 
+    private static int lastPage = 1;
+    private static int lastPageBonds = 1;
+
+    internal static void SetPageCounts()
+    {
+        lastPage = (QApi.ModAtomTypes.Count + 14) / 15;
+        lastPageBonds = (QApi.ModBondTypes.Count + 2) / 3 + 1;
+    }
 
     [MonoMod.MonoModIgnore]
     private bool isProduct;
@@ -53,52 +59,37 @@ class patch_MoleculeEditorScreen
     {
         orig_RenderFrame(detalTime);
 
-        // This was being instantiated before all other mods could call LoadContent, causing the list to be unpopulated.
-        // This only occurred when Reductive Metallurgy Campaign is loaded for me, though I've had other mods on.
-        // Thankfully it's only an integer division, but I should find a more sensible patch.
-        int LastPage = (QApi.ModAtomTypes.Count + 14) / 15;
-        int LastPageBonds = (QApi.ModBondTypes.Count + 2) / 3 + 1;
-
         Vector2 uiSize = new(1516f, 922f);
         Vector2 corner = (InputManager.screenSize / 2 - uiSize / 2 + new Vector2(-2f, -11f)).Rounded();
         if (QApi.ModAtomTypes.Count > 0 || true) {
             Vector2 lPos = corner + new Vector2(90f, 802f);
             Vector2 rPos = lPos;
             rPos.X += 350 - nextAtoms.size.X;
-            bool inLeftBound = Bounds2.WithSize(lPos, prevAtoms.size.ToVector2()).Contains(InputManager.MousePos());
-            bool inRightBound = Bounds2.WithSize(rPos, nextAtoms.size.ToVector2()).Contains(InputManager.MousePos());
-            TextureRenderer.Render(currentPage > 0 ? inLeftBound ? prevAtomsHover : prevAtoms : prevAtomsFaded, lPos);
-            TextureRenderer.Render(currentPage < LastPage ? inRightBound ? nextAtomsHover : nextAtoms : nextAtomsFaded, rPos);
-            UI.DrawText($"{currentPage + 1}/{LastPage + 1}", corner + new Vector2(262f, 800f), UI.Text, UI.TextColor, TextAlignment.Center);
-            if (InputManager.IsClickPressed(MouseButtonType.LeftClick) && (inLeftBound || inRightBound)) {
-
-                if (inLeftBound && currentPage > 0) {
-                    Assets.sounds.click_button.PlaySound(1f);
-                    currentPage--;
-                } else if (inRightBound && currentPage < LastPage) {
-                    Assets.sounds.click_button.PlaySound(1f);
-                    currentPage++;
-                }
+            UI.DrawText($"{currentPage + 1}/{lastPage + 1}", corner + new Vector2(262f, 800f), UI.Text, UI.TextColor, TextAlignment.Center);
+            if (UIUtils.BasicButton(prevAtoms, prevAtomsHover, prevAtomsFaded, lPos).RenderAndCheckIfPressed(currentPage > 0, true))
+            {
+                Assets.sounds.click_button.PlaySound(1f);
+                currentPage--;
+            }
+            if (UIUtils.BasicButton(nextAtoms, nextAtomsHover, nextAtomsFaded, rPos).RenderAndCheckIfPressed(currentPage < lastPage, true))
+            {
+                Assets.sounds.click_button.PlaySound(1f);
+                currentPage++;
             }
         }
         {
             Vector2 lPos = corner + new Vector2(90f, 279f);
             Vector2 rPos = lPos;
             rPos.X += 350 - nextAtoms.size.X;
-            bool inLeftBound = Bounds2.WithSize(lPos, prevAtoms.size.ToVector2()).Contains(InputManager.MousePos());
-            bool inRightBound = Bounds2.WithSize(rPos, nextAtoms.size.ToVector2()).Contains(InputManager.MousePos());
-            TextureRenderer.Render(currentPageBonds > 0 ? inLeftBound ? prevAtomsHover : prevAtoms : prevAtomsFaded, lPos);
-            TextureRenderer.Render(currentPageBonds < LastPageBonds ? inRightBound ? nextAtomsHover : nextAtoms : nextAtomsFaded, rPos);
-            UI.DrawText($"{currentPageBonds + 1}/{LastPageBonds + 1}", corner + new Vector2(262f, 277f), UI.Text, UI.TextColor, TextAlignment.Center);
-            if (InputManager.IsClickPressed(MouseButtonType.LeftClick) && (inLeftBound || inRightBound)) {
-
-                if (inLeftBound && currentPageBonds > 0) {
-                    Assets.sounds.click_button.PlaySound(1f);
-                    currentPageBonds--;
-                } else if (inRightBound && currentPageBonds < LastPageBonds) {
-                    Assets.sounds.click_button.PlaySound(1f);
-                    currentPageBonds++;
-                }
+            UI.DrawText($"{currentPageBonds + 1}/{lastPageBonds + 1}", corner + new Vector2(262f, 277f), UI.Text, UI.TextColor, TextAlignment.Center);
+            if (UIUtils.BasicButton(prevAtoms, prevAtomsHover, prevAtomsFaded, lPos).RenderAndCheckIfPressed(currentPageBonds > 0, true))
+            {
+                Assets.sounds.click_button.PlaySound(1f);
+                currentPageBonds--;
+            }
+            if (UIUtils.BasicButton(nextAtoms, nextAtomsHover, nextAtomsFaded, rPos).RenderAndCheckIfPressed(currentPageBonds < lastPageBonds, true)) {
+                Assets.sounds.click_button.PlaySound(1f);
+                currentPageBonds++;
             }
         }
 
@@ -164,7 +155,7 @@ class patch_MoleculeEditorScreen
                     bool hovering = Bounds2.WithSize(pos - new Vector2(30, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                     if (hovering)
                     {
-                        TextureRenderer.RenderText(atoms[index].defaultName, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                        TextureRenderer.RenderText(atoms[index].defaultName, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                     }
                 }
                 pos.X += spacing.X;
@@ -187,7 +178,7 @@ class patch_MoleculeEditorScreen
             if (showExtra) {
                 bool hovering = Bounds2.WithSize(corner - new Vector2(30, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                 if (hovering) {
-                    TextureRenderer.RenderText(BondTypes.standard.Id, corner + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                    TextureRenderer.RenderText(BondTypes.standard.Id, corner + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                 }
             }
             BondTypeSelector(corner + new Vector2(spacing.X, 0), summedTriplexPlaceHolder);
@@ -195,7 +186,7 @@ class patch_MoleculeEditorScreen
             if (showExtra) {
                 bool hovering = Bounds2.WithSize(corner - new Vector2(30 - spacing.X * 2, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                 if (hovering) {
-                    TextureRenderer.RenderText(AtomTypes.repeat.defaultName, corner + new Vector2(spacing.X * 2, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                    TextureRenderer.RenderText(AtomTypes.repeat.defaultName, corner + new Vector2(spacing.X * 2, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                 }
             }
             return;
@@ -208,7 +199,6 @@ class patch_MoleculeEditorScreen
             BondTypes.prisma2,
         ] : QApi.ModBondTypes;
 
-
         Vector2 pos = corner;
         for (int x = 0; x < 3; x++) {
             int index = (useVanillaList ? 0 : 3 * (currentPageBonds - 2)) + x;
@@ -219,7 +209,7 @@ class patch_MoleculeEditorScreen
             if (showExtra) {
                 bool hovering = Bounds2.WithSize(pos - new Vector2(30, 30), new Vector2(61, 61)).Contains(InputManager.MousePos());
                 if (hovering) {
-                    TextureRenderer.RenderText(bonds[index].Id, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Left, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
+                    TextureRenderer.RenderText(bonds[index].Id, pos + new Vector2(0, -40), Assets.fonts.crimson_9_75, UI.TextColor, TextAlignment.Center, 1f, 0.6f, float.MaxValue, float.MaxValue, 0, new Color(), null, int.MaxValue, false, true);
                 }
             }
             pos.X += spacing.X;

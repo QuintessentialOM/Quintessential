@@ -140,7 +140,7 @@ internal class CampaignSerializer {
         Codecs.STRING.Seal("HoverIcon", (CampaignChapter chapter) => patch_DataLoader.GetTexturePath(chapter.hoverIcon, "")).WithDefault(""),
         Codecs.STRING.Seal("GemIcon", (CampaignChapter chapter) => patch_DataLoader.GetTexturePath(chapter.gemIcon, "")).WithDefault(""),
         Codecs.VECTOR2.Seal("ButtonOffset", (CampaignChapter chapter) => chapter.buttonOffset).WithDefault(Vector2.Zero),
-        CHAPTER_ALIGNMENT.Seal("Aligment", (CampaignChapter chapter) => chapter.alignment).WithDefault(ChapterAlignment.Right),
+        CHAPTER_ALIGNMENT.Seal("Alignment", (CampaignChapter chapter) => chapter.alignment).WithDefault(ChapterAlignment.Right),
         ChapterComponentsCodec.Seal("Components", (CampaignChapter chapter) => ((patch_CampaignChapter)(object)chapter).Components.Where(pair => patch_CampaignChapter.RegisteredComponents[pair.Key] != null).ToDictionary()).WithDefault([]),
         (title, name, location, unlockReq, items, background, lockedIcon, unlockedIcon, hoverIcon, gemIcon, buttonOffset, aligment, components) => {
             var c = new CampaignChapter(title, name, location,
