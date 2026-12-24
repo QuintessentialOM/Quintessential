@@ -8,3 +8,12 @@ dotnet_diagnostic.CS8632.severity = silent
 
 # CS0649: Field is never assigned to, and will always have its default value null
 dotnet_diagnostic.CS8632.severity = silent
+
+[*/Patches/*.cs]
+# CA1050: Declare types in namespaces
+dotnet_diagnostic.CA1050.severity = none
+
+# IDE1006 Naming Violation
+dotnet_diagnostic.IDE1006.severity = none
+
+dotnet_diagnostic.IDE0060.severity = none
